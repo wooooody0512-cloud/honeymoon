@@ -1423,7 +1423,7 @@ dash.calc('hotel_avg', {
   const safeUrl = (u) => (/^https?:\/\//.test(u || '') ? u : '');
   const gq = (p) => 'https://www.google.com/maps/search/?api=1&query=' + Number(p.lat).toFixed(6) + ',' + Number(p.lon).toFixed(6);
   const kmOf = (a, b) => { const R = 6371, t = Math.PI / 180; const dLa = (b[1] - a[1]) * t, dLo = (b[0] - a[0]) * t; const x = Math.sin(dLa / 2) ** 2 + Math.cos(a[1] * t) * Math.cos(b[1] * t) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
-  const mapSel = () => { const p = dash.params(); return { mc: p.mc === 'LV' ? 'LV' : 'LA', md: p.md || 'all', mp: p.mp || '' }; };
+  const mapSel = () => { const p = dash.params(); return { mc: p.mc === 'LA' ? 'LA' : 'LV', md: p.md || 'all', mp: p.mp || '' }; };
   // the days of the selected version and case that visit a city, with that city's stops in order
   function cityDays(city, dayRows, spotMap) {
     const out = [];
@@ -1458,7 +1458,7 @@ dash.calc('hotel_avg', {
   function drawMapTab(s, dayRows, spotMap) {
     const box = document.getElementById('map-all'), list = document.getElementById('map-list');
     const { mc, mp } = mapSel(); let { md } = mapSel();
-    document.getElementById('map-city').replaceChildren(...['LA', 'LV'].map((c) => { const b = el('button', '', MCITY[c]); b.dataset.mc = c; b.setAttribute('aria-pressed', String(c === mc)); return b; }));
+    document.getElementById('map-city').replaceChildren(...['LV', 'LA'].map((c) => { const b = el('button', '', MCITY[c]); b.dataset.mc = c; b.setAttribute('aria-pressed', String(c === mc)); return b; }));
     box.querySelectorAll('svg').forEach((x) => x.remove());
     if (!ok('spots') || !ok('days') || !ok('mappins')) { if (dash.data('mappins').status === 'error') fail(box); return; }
     const route = ok('routes') ? dash.data('routes').data.find((r) => r.id === rid(s)) : null;
