@@ -1034,7 +1034,10 @@ dash.calc('hotel_avg', {
         c.append(mark(el('div', 'desc', h.feature), 'hotels', 'feature', w));
       }
       const bs = el('div', 'hm-btns');
-      bs.append(btn('야놀자', h.yanolja, true), btn('마이리얼트립', h.myrealtrip, true), btn('여기어때', h.yeogi), btn('트립닷컴', h.trip), btn('호텔스닷컴', h.hotels_com), btn('부킹닷컴', h.booking), btn('아고다', h.agoda));
+      const SITES = [['야놀자', 'yanolja'], ['마이리얼트립', 'myrealtrip'], ['여기어때', 'yeogi'], ['트립닷컴', 'trip'], ['호텔스닷컴', 'hotels_com'], ['부킹닷컴', 'booking'], ['아고다', 'agoda']];
+      const low = SITES.find(([nm]) => String(h.low_site || '').startsWith(nm));
+      const order = low ? [low, ...SITES.filter((x) => x !== low)] : SITES;
+      bs.append(...order.filter(([, k]) => h[k]).map((x) => btn(x === low ? x[0] + ' · 최저가' : x[0], h[x[1]], x === low)));
       c.append(bs);
       return c;
     }));
